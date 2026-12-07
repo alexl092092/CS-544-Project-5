@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { makeLibraryWs } from '../lib/library-ws.js';
 import { makeQueryUrl } from '../lib/utils.js';
-function unwrap(result) {
+function unwrap(result, setErrors) {
     if (result.isOk === true) {
         return result.val;
     }
-    else {
-        //TODO error handling here somehow
-        return undefined;
-    }
+    else
+        setErrors(result.errors);
 }
 function BookList(props) {
     const books = props.books;
     return React.createElement("ul", { id: "search-results" }, books.map(book => (React.createElement("li", { key: book.result.isbn },
         React.createElement("span", { className: "content" }, book.result.title),
         React.createElement("a", { className: "details", onClick: () => {
+                props.setErrors([]);
                 props.setSelectedBookUrl(book.links.self.href);
             } }, "details...")))));
 }
@@ -49,10 +48,10 @@ function ScrollButton(props) {
     let prev = undefined;
     let next = undefined;
     if (links.prev !== undefined) {
-        prev = React.createElement("a", { rel: "prev", onClick: () => { props.setSearchUrl(links.prev.href); } }, "<<");
+        prev = React.createElement("a", { rel: "prev", onClick: () => { props.setErrors([]); props.setSearchUrl(links.prev.href); } }, "<<");
     }
     if (links.next !== undefined) {
-        next = React.createElement("a", { rel: "next", onClick: () => { props.setSearchUrl(links.next.href); } }, ">>");
+        next = React.createElement("a", { rel: "next", onClick: () => { props.setErrors([]); props.setSearchUrl(links.next.href); } }, ">>");
     }
     return React.createElement("div", { className: "scroll" },
         prev,
@@ -62,6 +61,7 @@ export function App(props) {
     const { wsUrl } = props;
     const ws = makeLibraryWs(wsUrl);
     //TODO
+    const [errors, setErrors] = useState([]);
     const [searchUrl, setSearchUrl] = useState("");
     const [books, setBooks] = useState([]);
     const [selectedBook, setSelectedBook] = useState(undefined);
@@ -72,7 +72,7 @@ export function App(props) {
             return;
         (async () => {
             const result = await ws.findBooksByUrl(searchUrl);
-            const unwrapped_result = unwrap(result);
+            const unwrapped_result = unwrap(result, setErrors);
             if (unwrapped_result !== undefined) {
                 setBooks(unwrapped_result.result);
                 setNavlinks(unwrapped_result.links);
@@ -84,13 +84,14 @@ export function App(props) {
             return;
         (async () => {
             const result = await ws.getBookByUrl(selectedBookUrl);
-            const unwrapped_result = unwrap(result);
+            const unwrapped_result = unwrap(result, setErrors);
             if (unwrapped_result !== undefined) {
                 setSelectedBook(unwrapped_result.result);
             }
         })();
     }, [selectedBookUrl]);
     function blurHandler(event) {
+        setErrors([]);
         const built_url = makeQueryUrl(wsUrl + "/api/books", { search: event.target.value });
         setSelectedBook(undefined);
         setSelectedBookUrl("");
@@ -99,15 +100,15 @@ export function App(props) {
     let current_display = undefined;
     if (selectedBook === undefined) {
         current_display = React.createElement(React.Fragment, null,
-            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl }),
-            React.createElement(BookList, { books: books, setSelectedBookUrl: setSelectedBookUrl }),
-            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl }));
+            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl, setErrors: setErrors }),
+            React.createElement(BookList, { books: books, setSelectedBookUrl: setSelectedBookUrl, setErrors: setErrors }),
+            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl, setErrors: setErrors }));
     }
     else {
         current_display = React.createElement(BookDetails, { selectedBook: selectedBook });
     }
     return React.createElement(React.Fragment, null,
-        React.createElement("ul", { id: "errors" }),
+        React.createElement("ul", { id: "errors" }, errors.map((error, index) => (React.createElement("li", { key: index }, error.message)))),
         React.createElement("form", { className: "grid-form" },
             React.createElement("label", { htmlFor: "search" }, "Search"),
             React.createElement("span", null,

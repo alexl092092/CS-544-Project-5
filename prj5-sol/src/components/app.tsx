@@ -19,25 +19,25 @@ type AppProps = {
 type BookProps = {
   books: LinkedResult<Lib.XBook>[];
   setSelectedBookUrl: Dispatch<SetStateAction<string>>;
+  setErrors: Dispatch<SetStateAction<Errors.Err[]>>;
 };
 
 type ScrollProps = {
   links: NavLinks;
   setSearchUrl: Dispatch<SetStateAction<string>>;
+  setErrors: Dispatch<SetStateAction<Errors.Err[]>>;
 };
 
 type BookDetailsProps = {
   selectedBook: Lib.XBook;
 };
 
-function unwrap<T>(result: Errors.Result<T>) {
+function unwrap<T>(result: Errors.Result<T>, setErrors: Dispatch<SetStateAction<Errors.Err[]>>) {
   if (result.isOk === true) {
-      return result.val;
+    return result.val;
   }
-  else {
-      //TODO error handling here somehow
-      return undefined;
-  }
+  else
+    setErrors(result.errors);
 }
 
 function BookList(props: BookProps){
@@ -49,6 +49,7 @@ function BookList(props: BookProps){
                       {book.result.title}
                   </span>
                   <a className="details" onClick={() => {
+                    props.setErrors([]);
                     props.setSelectedBookUrl(book.links.self.href);
                   }}>
                     details...
@@ -102,12 +103,12 @@ function ScrollButton(props: ScrollProps){
   let next: React.ReactNode = undefined;
 
   if(links.prev !== undefined){
-    prev=<a rel="prev" onClick={() => {props.setSearchUrl(links.prev!.href);}}>
+    prev=<a rel="prev" onClick={() => {props.setErrors([]);props.setSearchUrl(links.prev!.href);}}>
               &lt;&lt;
           </a>;
   }
   if(links.next !== undefined){
-    next=<a rel="next" onClick={() => {props.setSearchUrl(links.next!.href);}}>
+    next=<a rel="next" onClick={() => {props.setErrors([]);props.setSearchUrl(links.next!.href);}}>
              &gt;&gt;  
           </a>;
   }
@@ -124,6 +125,8 @@ export function App(props: AppProps) {
   const ws = makeLibraryWs(wsUrl);
 
   //TODO
+  const [errors, setErrors] = useState<Errors.Err[]>([]);
+
   const [searchUrl, setSearchUrl] = useState("");
   const [books, setBooks] = useState<LinkedResult<Lib.XBook>[]>([]);
   const [selectedBook, setSelectedBook] = useState<Lib.XBook | undefined>(undefined);
@@ -136,7 +139,7 @@ export function App(props: AppProps) {
 
     (async () => {
         const result = await ws.findBooksByUrl(searchUrl);
-        const unwrapped_result = unwrap(result);
+        const unwrapped_result = unwrap(result, setErrors);
 
         if (unwrapped_result !== undefined) {
           setBooks(unwrapped_result.result);
@@ -151,7 +154,7 @@ export function App(props: AppProps) {
 
     (async () => {
         const result = await ws.getBookByUrl(selectedBookUrl);
-        const unwrapped_result = unwrap(result);
+        const unwrapped_result = unwrap(result, setErrors);
 
         if (unwrapped_result !== undefined) {
           setSelectedBook(unwrapped_result.result);
@@ -160,6 +163,8 @@ export function App(props: AppProps) {
   }, [selectedBookUrl]);
 
   function blurHandler(event: React.FocusEvent<HTMLInputElement>) {
+    setErrors([]);
+
     const built_url = makeQueryUrl(wsUrl + "/api/books", {search: event.target.value});
 
     setSelectedBook(undefined);
@@ -170,9 +175,9 @@ export function App(props: AppProps) {
   let current_display: React.ReactNode = undefined;
   if(selectedBook === undefined){
     current_display = <>
-                        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl}/>
-                        <BookList books = {books} setSelectedBookUrl={setSelectedBookUrl}/>
-                        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl}/>
+                        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl} setErrors={setErrors}/>
+                        <BookList books = {books} setSelectedBookUrl={setSelectedBookUrl} setErrors={setErrors}/>
+                        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl} setErrors={setErrors}/>
                       </>;
   } 
   else{
@@ -180,7 +185,11 @@ export function App(props: AppProps) {
   }
 
   return <>
-    <ul id="errors"></ul>
+    <ul id="errors">
+      {errors.map((error, index) => (
+        <li key={index}>{error.message}</li>
+      ))}
+    </ul>
 
     <form className="grid-form">
       <label htmlFor="search">Search</label>
