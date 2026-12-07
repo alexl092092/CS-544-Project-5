@@ -184,9 +184,19 @@ export function App(props: AppProps) {
     current_display = <BookDetails selectedBook={selectedBook}/>;
   }
 
+  const globalErrors: Errors.Err[] = [];
+  const searchWidgetErrors: Errors.Err[] = [];
+
+  for (const error of errors) {
+      if (error.options?.widget === "search")
+          searchWidgetErrors.push(error);
+      else
+          globalErrors.push(error);
+  }
+
   return <>
     <ul id="errors">
-      {errors.map((error, index) => (
+      {globalErrors.map((error, index) => (
         <li key={index}>{error.message}</li>
       ))}
     </ul>
@@ -198,7 +208,9 @@ export function App(props: AppProps) {
           onBlur = {blurHandler}
         />
         <br/>
-        <span className="error" id="search-error"></span>
+        <span className="error" id="search-error">
+          {searchErrors.map(error => error.message).join("; ")}
+        </span>
       </span>
     </form>
 

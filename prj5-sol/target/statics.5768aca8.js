@@ -3765,20 +3765,24 @@ function App(props) {
         lineNumber: 184,
         columnNumber: 23
     }, this);
+    const globalErrors = [];
+    const searchWidgetErrors = [];
+    for (const error of errors)if (error.options?.widget === "search") searchWidgetErrors.push(error);
+    else globalErrors.push(error);
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
                 id: "errors",
-                children: errors.map((error, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                children: globalErrors.map((error, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                         children: error.message
                     }, index, false, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 190,
+                        lineNumber: 200,
                         columnNumber: 9
                     }, this))
             }, void 0, false, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 188,
+                lineNumber: 198,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("form", {
@@ -3789,7 +3793,7 @@ function App(props) {
                         children: "Search"
                     }, void 0, false, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 195,
+                        lineNumber: 205,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
@@ -3799,32 +3803,33 @@ function App(props) {
                                 onBlur: blurHandler
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 197,
+                                lineNumber: 207,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("br", {}, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 200,
+                                lineNumber: 210,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
                                 className: "error",
-                                id: "search-error"
+                                id: "search-error",
+                                children: searchErrors.map((error)=>error.message).join("; ")
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 201,
+                                lineNumber: 211,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 196,
+                        lineNumber: 206,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 194,
+                lineNumber: 204,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -3832,7 +3837,7 @@ function App(props) {
                 children: current_display
             }, void 0, false, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 205,
+                lineNumber: 217,
                 columnNumber: 5
             }, this)
         ]
