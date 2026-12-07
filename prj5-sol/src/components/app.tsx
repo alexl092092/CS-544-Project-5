@@ -88,7 +88,7 @@ function BookDetails(props: BookDetailsProps) {
             <dd>{book.nCopies}</dd>
 
             <dt>Borrowers</dt>
-            <dd id="borrowers"></dd>
+            <dd id="borrowers">None</dd>
         </dl>;
 }
 

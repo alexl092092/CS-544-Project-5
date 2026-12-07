@@ -40,7 +40,7 @@ function BookDetails(props) {
         React.createElement("dt", null, "Number of Copies"),
         React.createElement("dd", null, book.nCopies),
         React.createElement("dt", null, "Borrowers"),
-        React.createElement("dd", { id: "borrowers" }));
+        React.createElement("dd", { id: "borrowers" }, "None"));
 }
 function ScrollButton(props) {
     const links = props.links;

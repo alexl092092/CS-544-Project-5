@@ -3626,7 +3626,8 @@ function BookDetails(props) {
                 columnNumber: 13
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
-                id: "borrowers"
+                id: "borrowers",
+                children: "None"
             }, void 0, false, {
                 fileName: "src/components/app.tsx",
                 lineNumber: 91,
