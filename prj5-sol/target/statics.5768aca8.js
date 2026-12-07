@@ -3478,16 +3478,123 @@ parcelHelpers.export(exports, "App", ()=>App);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
 var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
+var _libraryWsJs = require("../lib/library-ws.js");
+var _utilsJs = require("../lib/utils.js");
+var _s = $RefreshSig$();
+function unwrap(result) {
+    if (result.isOk === true) return result.val;
+    else //TODO error handling here somehow
+    return undefined;
+}
+function BookList(props) {
+    const books = props.books;
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+        id: "search-results",
+        children: books.map((book)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                children: [
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
+                        className: "content",
+                        children: book.result.title
+                    }, void 0, false, {
+                        fileName: "src/components/app.tsx",
+                        lineNumber: 43,
+                        columnNumber: 19
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
+                        className: "details",
+                        children: "details..."
+                    }, void 0, false, {
+                        fileName: "src/components/app.tsx",
+                        lineNumber: 46,
+                        columnNumber: 19
+                    }, this)
+                ]
+            }, book.result.isbn, true, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 42,
+                columnNumber: 15
+            }, this))
+    }, void 0, false, {
+        fileName: "src/components/app.tsx",
+        lineNumber: 40,
+        columnNumber: 10
+    }, this);
+}
+_c = BookList;
+function ScrollButton(props) {
+    const links = props.links;
+    if (links === undefined) return undefined;
+    let prev = undefined;
+    let next = undefined;
+    if (links.prev !== undefined) prev = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
+        rel: "prev",
+        onClick: ()=>{
+            props.setSearchUrl(links.prev.href);
+        },
+        children: "<<"
+    }, void 0, false, {
+        fileName: "src/components/app.tsx",
+        lineNumber: 62,
+        columnNumber: 10
+    }, this);
+    if (links.next !== undefined) next = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
+        rel: "next",
+        onClick: ()=>{
+            props.setSearchUrl(links.next.href);
+        },
+        children: ">>"
+    }, void 0, false, {
+        fileName: "src/components/app.tsx",
+        lineNumber: 67,
+        columnNumber: 10
+    }, this);
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "scroll",
+        children: [
+            prev,
+            next
+        ]
+    }, void 0, true, {
+        fileName: "src/components/app.tsx",
+        lineNumber: 72,
+        columnNumber: 10
+    }, this);
+}
+_c1 = ScrollButton;
 function App(props) {
+    _s();
     const { wsUrl } = props;
+    const ws = (0, _libraryWsJs.makeLibraryWs)(wsUrl);
     //TODO
+    const [searchUrl, setSearchUrl] = (0, _react.useState)("");
+    const [books, setBooks] = (0, _react.useState)([]);
+    const [navlinks, setNavlinks] = (0, _react.useState)(undefined);
+    (0, _react.useEffect)(()=>{
+        if (searchUrl === "") return;
+        (async ()=>{
+            const result = await ws.findBooksByUrl(searchUrl);
+            const unwrapped_result = unwrap(result);
+            if (unwrapped_result !== undefined) {
+                setBooks(unwrapped_result.result);
+                setNavlinks(unwrapped_result.links);
+            }
+        })();
+    }, [
+        searchUrl
+    ]);
+    function blurHandler(event) {
+        const built_url = (0, _utilsJs.makeQueryUrl)(wsUrl + "/api/books", {
+            search: event.target.value
+        });
+        setSearchUrl(built_url.toString());
+    }
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
                 id: "errors"
             }, void 0, false, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 25,
+                lineNumber: 109,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("form", {
@@ -3498,63 +3605,323 @@ function App(props) {
                         children: "Search"
                     }, void 0, false, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 28,
+                        lineNumber: 112,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
                         children: [
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
-                                id: "search"
+                                id: "search",
+                                onBlur: blurHandler
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 30,
-                                columnNumber: 2
+                                lineNumber: 114,
+                                columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("br", {}, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 30,
-                                columnNumber: 22
+                                lineNumber: 117,
+                                columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
                                 className: "error",
                                 id: "search-error"
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 31,
-                                columnNumber: 2
+                                lineNumber: 118,
+                                columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 29,
+                        lineNumber: 113,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 27,
+                lineNumber: 111,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                id: "result"
-            }, void 0, false, {
+                id: "result",
+                children: [
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ScrollButton, {
+                        links: navlinks,
+                        setSearchUrl: setSearchUrl
+                    }, void 0, false, {
+                        fileName: "src/components/app.tsx",
+                        lineNumber: 123,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BookList, {
+                        books: books
+                    }, void 0, false, {
+                        fileName: "src/components/app.tsx",
+                        lineNumber: 124,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ScrollButton, {
+                        links: navlinks,
+                        setSearchUrl: setSearchUrl
+                    }, void 0, false, {
+                        fileName: "src/components/app.tsx",
+                        lineNumber: 125,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 35,
+                lineNumber: 122,
                 columnNumber: 5
             }, this)
         ]
     }, void 0, true);
 }
-_c = App;
-var _c;
-$RefreshReg$(_c, "App");
+_s(App, "ithMKSsSxBmFaqlXd7t6fuyQKz4=");
+_c2 = App;
+var _c, _c1, _c2;
+$RefreshReg$(_c, "BookList");
+$RefreshReg$(_c1, "ScrollButton");
+$RefreshReg$(_c2, "App");
 
   $parcel$ReactRefreshHelpers$0132.postlude(module);
 } finally {
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"jnFvT":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","../lib/library-ws.js":"h4nJl","../lib/utils.js":"lrGZH","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"h4nJl":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "makeLibraryWs", ()=>makeLibraryWs);
+parcelHelpers.export(exports, "LibraryWs", ()=>LibraryWs);
+var _cs544JsUtils = require("cs544-js-utils");
+var _utilsJs = require("./utils.js");
+function makeLibraryWs(url) {
+    return new LibraryWs(url);
+}
+class LibraryWs {
+    //base url for these web services
+    url;
+    constructor(url){
+        this.url = url;
+    }
+    /** given an absolute books url bookUrl ending with /books/api,
+   *  return a SuccessEnvelope for the book identified by bookUrl.
+   */ async getBookByUrl(bookUrl) {
+        return getEnvelope(bookUrl);
+    }
+    /** given an absolute url findUrl ending with /books with query
+   *  parameters search and optional query parameters count and index,
+   *  return a PagedEnvelope containing a list of matching books.
+   */ async findBooksByUrl(findUrl) {
+        return getEnvelope(findUrl);
+    }
+    /** check out book specified by lend */ //make a PUT request to /lendings
+    async checkoutBook(lend) {
+        return this.updateLending(lend, 'PUT');
+    }
+    /** return book specified by lend */ //make a DELETE request to /lendings
+    async returnBook(lend) {
+        return this.updateLending(lend, 'DELETE');
+    }
+    async updateLending(lend, method) {
+        const result = await fetchJson(`${this.url}/api/lendings`, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(lend)
+        });
+        if (result.isOk === false) return result;
+        const envelope = result.val;
+        if (envelope.isOk === false) return new (0, _cs544JsUtils.Errors).ErrResult(envelope.errors);
+        return (0, _cs544JsUtils.Errors).VOID_RESULT;
+    }
+    /** return Lend[] of all lendings for isbn. */ //make a GET request to /lendings with query-params set
+    //to { findBy: 'isbn', isbn }.
+    async getLends(isbn) {
+        const url = _utilsJs.makeQueryUrl(`${this.url}/api/lendings`, {
+            findBy: 'isbn',
+            isbn: isbn
+        });
+        const result = await getEnvelope(url);
+        if (result.isOk === false) return result;
+        return (0, _cs544JsUtils.Errors).okResult(result.val.result);
+    }
+}
+/** Return either a SuccessEnvelope<T> or PagedEnvelope<T> wrapped 
+ *  within a Errors.Result.  Note that the caller needs to instantiate
+ *  both type parameters appropriately.
+ */ async function getEnvelope(url) {
+    const result = await fetchJson(url);
+    if (result.isOk === true) {
+        const response = result.val;
+        if (response.isOk === true) return (0, _cs544JsUtils.Errors).okResult(response);
+        else return new (0, _cs544JsUtils.Errors).ErrResult(response.errors);
+    } else return result;
+}
+const DEFAULT_FETCH = {
+    method: 'GET'
+};
+/** send a request to url, converting any exceptions to an 
+ *  error result.
+ */ async function fetchJson(url, options = DEFAULT_FETCH) {
+    //<https://github.com/microsoft/TypeScript/blob/main/src/lib/dom.generated.d.ts#L26104>
+    try {
+        const response = await fetch(url, options);
+        return (0, _cs544JsUtils.Errors).okResult(await response.json());
+    } catch (err) {
+        console.error(err);
+        return (0, _cs544JsUtils.Errors).errResult(`${options.method} ${url}: error ${err}`);
+    }
+} //TODO: add other functions as needed
+
+},{"cs544-js-utils":"fbWgX","./utils.js":"lrGZH","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"fbWgX":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "Errors", ()=>_errorsJs);
+var _errorsJs = require("./lib/errors.js");
+
+},{"./lib/errors.js":"35zfW","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"35zfW":[function(require,module,exports,__globalThis) {
+// Immutable API
+/** throw exception with msg and args; use when impossible conditions occur */ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "panic", ()=>panic);
+parcelHelpers.export(exports, "Err", ()=>Err);
+/** A Result is either a success result identified by isOk=true,
+ *  or an error result identified by isOk=false.  A success
+ *  result has the success value in its 'val' property; an
+ *  error result will have one or more 'Err' objects in its
+ *  'errors' property.
+ */ parcelHelpers.export(exports, "OkResult", ()=>OkResult);
+parcelHelpers.export(exports, "ErrResult", ()=>ErrResult);
+/** factory function for a success result */ parcelHelpers.export(exports, "okResult", ()=>okResult);
+parcelHelpers.export(exports, "VOID_RESULT", ()=>VOID_RESULT);
+/** factory function for an error result initialized to contain
+ *  a single error as per arg0, args.
+ *    errResult(msg: string, code?: string, widget?: string)
+ *    errResult(msg: string, options: ErrOptions)
+ *    errResult(err: Err)
+ *    errResult(err: ErrResult, options: ErrOptions)
+ *    errResult(errObj: object, options: ErrOptions)
+ */ parcelHelpers.export(exports, "errResult", ()=>errResult);
+/** Convenience error building function.  Possible arguments:
+ *     error(msg: string, code?: string, widget?: string)
+ *     error(msg: string, options: ErrOptions)
+ *     error(err: Err)
+ *     error(err: Error, options?: ErrOptions)
+ *     error(errObj: object, options?: ErrOptions)
+ */ parcelHelpers.export(exports, "error", ()=>error) /*
+//demo program
+
+function safeDiv(num: number, denom: number) : Result<number> {
+  if (denom === 0) return errResult('zero denominator');
+  return okResult(num/denom);
+}
+
+function demo(result: Result<number>) : Result<string> {
+  if (!result.isOk) return result as Result<string>;
+  const v = result.val + 1;
+  return result.chain((val: number) => okResult('x'.repeat(v*val)))
+               .chain((str: string) => okResult(str + 'aaa'));
+}
+
+console.log(safeDiv(1, 0));
+console.log(safeDiv(1, 2));
+console.log(demo(errResult('some error', 'ERR_CODE')));
+console.log(demo(okResult(2)));
+*/ ;
+function panic(msg, ...args) {
+    throw new Error(msg + args.map((a)=>JSON.stringify(a)).join(', '));
+}
+const DEFAULT_ERR_CODE = 'UNKNOWN';
+class Err {
+    message;
+    options;
+    constructor(message, options){
+        this.message = message;
+        this.options = options;
+    }
+}
+class OkResult {
+    isOk = true;
+    val;
+    constructor(v){
+        this.val = v;
+    }
+    /** return result of applying fn on val */ chain(fn) {
+        return fn(this.val);
+    }
+}
+class ErrResult {
+    isOk = false;
+    errors;
+    constructor(errors = []){
+        this.errors = errors;
+    }
+    /** Possible arguments
+     *   addError(ErrResult errResult)
+     *   addError(msg: string, code?: string, widget?: string)
+     *   addError(msg: string, options: ErrOptions)
+     *   addError(err: Err)
+     *   addError(err: Error, options?: ErrOptions)
+     *   addError(errObj: object, options?: ErrOptions)
+     */ addError(arg0, ...args) {
+        const errors = arg0 instanceof ErrResult ? arg0.errors : [
+            error(arg0, ...args)
+        ];
+        return new ErrResult(this.errors.concat(errors));
+    }
+    /** ignore fn, simply returning this error result */ chain(_fn) {
+        return this;
+    }
+}
+function okResult(v) {
+    return new OkResult(v);
+}
+const VOID_RESULT = okResult(undefined);
+function errResult(arg0, ...args) {
+    return new ErrResult().addError(arg0, ...args);
+}
+function error(arg0, ...args) {
+    let options = {
+        code: DEFAULT_ERR_CODE
+    };
+    if (typeof arg0 === 'string') {
+        const msg = arg0;
+        if (args.length === 0) return new Err(msg, {
+            code: DEFAULT_ERR_CODE
+        });
+        else if (args.length === 1 && typeof args[0] === 'object') return new Err(msg, {
+            code: DEFAULT_ERR_CODE,
+            ...args[0]
+        });
+        else if (args.length === 1 && typeof args[0] === 'string') return new Err(msg, {
+            code: args[0]
+        });
+        else if (args.length === 2 && typeof args[0] === 'string' && typeof args[1] === 'string') return new Err(msg, {
+            code: args[0],
+            widget: args[1]
+        });
+        else panic(`bad error args`, [
+            arg0,
+            ...args
+        ]);
+    } else if (arg0 instanceof Err) return arg0;
+    else if (arg0 instanceof Error) return new Err(arg0.message, args.length > 0 ? args[0] : {
+        code: DEFAULT_ERR_CODE
+    });
+    else if (typeof arg0 === 'object') return new Err(arg0.toString(), args.length > 0 ? args[0] : {
+        code: DEFAULT_ERR_CODE
+    });
+    else panic(`bad error args`, [
+        arg0,
+        ...args
+    ]);
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"jnFvT":[function(require,module,exports,__globalThis) {
 exports.interopDefault = function(a) {
     return a && a.__esModule ? a : {
         default: a
@@ -3584,7 +3951,19 @@ exports.export = function(dest, destName, get) {
     });
 };
 
-},{}],"7h6Pi":[function(require,module,exports,__globalThis) {
+},{}],"lrGZH":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+/** Given a baseUrl and req, return a URL object which contains
+ *  req as query-parameters appended to baseUrl.
+ */ parcelHelpers.export(exports, "makeQueryUrl", ()=>makeQueryUrl);
+function makeQueryUrl(baseUrl, req) {
+    const url = new URL(baseUrl);
+    Object.entries(req).forEach(([k, v])=>url.searchParams.append(k, v));
+    return url;
+}
+
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"7h6Pi":[function(require,module,exports,__globalThis) {
 "use strict";
 var Refresh = require("7422ead32dcc1e6b");
 function debounce(func, delay) {
