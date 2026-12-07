@@ -14,7 +14,33 @@ function BookList(props) {
     const books = props.books;
     return React.createElement("ul", { id: "search-results" }, books.map(book => (React.createElement("li", { key: book.result.isbn },
         React.createElement("span", { className: "content" }, book.result.title),
-        React.createElement("a", { className: "details" }, "details...")))));
+        React.createElement("a", { className: "details", onClick: () => {
+                props.setSelectedBookUrl(book.links.self.href);
+            } }, "details...")))));
+}
+function BookDetails(props) {
+    const book = props.selectedBook;
+    let authors = "";
+    for (let i = 0; i < book.authors.length; i++) {
+        authors += book.authors[i];
+        if (i < book.authors.length - 1)
+            authors += "; ";
+    }
+    return React.createElement("dl", { className: "book-details" },
+        React.createElement("dt", null, "ISBN"),
+        React.createElement("dd", null, book.isbn),
+        React.createElement("dt", null, "Title"),
+        React.createElement("dd", null, book.title),
+        React.createElement("dt", null, "Authors"),
+        React.createElement("dd", null, authors),
+        React.createElement("dt", null, "Number of Pages"),
+        React.createElement("dd", null, book.pages),
+        React.createElement("dt", null, "Publisher"),
+        React.createElement("dd", null, book.publisher),
+        React.createElement("dt", null, "Number of Copies"),
+        React.createElement("dd", null, book.nCopies),
+        React.createElement("dt", null, "Borrowers"),
+        React.createElement("dd", { id: "borrowers" }));
 }
 function ScrollButton(props) {
     const links = props.links;
@@ -38,6 +64,8 @@ export function App(props) {
     //TODO
     const [searchUrl, setSearchUrl] = useState("");
     const [books, setBooks] = useState([]);
+    const [selectedBook, setSelectedBook] = useState(undefined);
+    const [selectedBookUrl, setSelectedBookUrl] = useState("");
     const [navlinks, setNavlinks] = useState(undefined);
     useEffect(() => {
         if (searchUrl === "")
@@ -51,9 +79,32 @@ export function App(props) {
             }
         })();
     }, [searchUrl]);
+    useEffect(() => {
+        if (selectedBookUrl === "")
+            return;
+        (async () => {
+            const result = await ws.getBookByUrl(selectedBookUrl);
+            const unwrapped_result = unwrap(result);
+            if (unwrapped_result !== undefined) {
+                setSelectedBook(unwrapped_result.result);
+            }
+        })();
+    }, [selectedBookUrl]);
     function blurHandler(event) {
         const built_url = makeQueryUrl(wsUrl + "/api/books", { search: event.target.value });
+        setSelectedBook(undefined);
+        setSelectedBookUrl("");
         setSearchUrl(built_url.toString());
+    }
+    let current_display = undefined;
+    if (selectedBook === undefined) {
+        current_display = React.createElement(React.Fragment, null,
+            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl }),
+            React.createElement(BookList, { books: books, setSelectedBookUrl: setSelectedBookUrl }),
+            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl }));
+    }
+    else {
+        current_display = React.createElement(BookDetails, { selectedBook: selectedBook });
     }
     return React.createElement(React.Fragment, null,
         React.createElement("ul", { id: "errors" }),
@@ -63,9 +114,6 @@ export function App(props) {
                 React.createElement("input", { id: "search", onBlur: blurHandler }),
                 React.createElement("br", null),
                 React.createElement("span", { className: "error", id: "search-error" }))),
-        React.createElement("div", { id: "result" },
-            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl }),
-            React.createElement(BookList, { books: books }),
-            React.createElement(ScrollButton, { links: navlinks, setSearchUrl: setSearchUrl })));
+        React.createElement("div", { id: "result" }, current_display));
 }
 //# sourceMappingURL=app.js.map

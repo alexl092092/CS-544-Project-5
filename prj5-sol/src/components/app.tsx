@@ -17,13 +17,18 @@ type AppProps = {
 };
 
 type BookProps = {
-  books: LinkedResult<Lib.XBook>[]
+  books: LinkedResult<Lib.XBook>[];
+  setSelectedBookUrl: Dispatch<SetStateAction<string>>;
 };
 
 type ScrollProps = {
   links: NavLinks;
   setSearchUrl: Dispatch<SetStateAction<string>>;
-}
+};
+
+type BookDetailsProps = {
+  selectedBook: Lib.XBook;
+};
 
 function unwrap<T>(result: Errors.Result<T>) {
   if (result.isOk === true) {
@@ -43,11 +48,49 @@ function BookList(props: BookProps){
                   <span className="content">
                       {book.result.title}
                   </span>
-                  <a className="details">details...</a>
+                  <a className="details" onClick={() => {
+                    props.setSelectedBookUrl(book.links.self.href);
+                  }}>
+                    details...
+                  </a>
               </li>
           ))}
         </ul>;
 } 
+
+function BookDetails(props: BookDetailsProps) {
+  const book = props.selectedBook;
+
+  let authors = "";
+  for(let i = 0; i < book.authors.length; i++){
+    authors += book.authors[i];
+    if(i < book.authors.length - 1)
+      authors += "; ";
+  }
+
+  return <dl className="book-details">
+            <dt>ISBN</dt>
+            <dd>{book.isbn}</dd>
+
+            <dt>Title</dt>
+            <dd>{book.title}</dd>
+
+            <dt>Authors</dt>
+            <dd>{authors}</dd>
+
+            <dt>Number of Pages</dt>
+            <dd>{book.pages}</dd>
+
+            <dt>Publisher</dt>
+            <dd>{book.publisher}</dd>
+
+            <dt>Number of Copies</dt>
+            <dd>{book.nCopies}</dd>
+
+            <dt>Borrowers</dt>
+            <dd id="borrowers"></dd>
+        </dl>;
+}
 
 function ScrollButton(props: ScrollProps){
   const links = props.links;
@@ -83,6 +126,8 @@ export function App(props: AppProps) {
   //TODO
   const [searchUrl, setSearchUrl] = useState("");
   const [books, setBooks] = useState<LinkedResult<Lib.XBook>[]>([]);
+  const [selectedBook, setSelectedBook] = useState<Lib.XBook | undefined>(undefined);
+  const [selectedBookUrl, setSelectedBookUrl] = useState("");
   const [navlinks, setNavlinks] = useState<NavLinks>(undefined);
 
   useEffect(() => {
@@ -100,9 +145,38 @@ export function App(props: AppProps) {
     })();
   }, [searchUrl]);
 
+  useEffect(() => {
+    if (selectedBookUrl === "")
+      return;
+
+    (async () => {
+        const result = await ws.getBookByUrl(selectedBookUrl);
+        const unwrapped_result = unwrap(result);
+
+        if (unwrapped_result !== undefined) {
+          setSelectedBook(unwrapped_result.result);
+        }
+    })();
+  }, [selectedBookUrl]);
+
   function blurHandler(event: React.FocusEvent<HTMLInputElement>) {
     const built_url = makeQueryUrl(wsUrl + "/api/books", {search: event.target.value});
+
+    setSelectedBook(undefined);
+    setSelectedBookUrl("");
     setSearchUrl(built_url.toString());
+  }
+
+  let current_display: React.ReactNode = undefined;
+  if(selectedBook === undefined){
+    current_display = <>
+                        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl}/>
+                        <BookList books = {books} setSelectedBookUrl={setSelectedBookUrl}/>
+                        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl}/>
+                      </>;
+  } 
+  else{
+    current_display = <BookDetails selectedBook={selectedBook}/>;
   }
 
   return <>
@@ -120,9 +194,7 @@ export function App(props: AppProps) {
     </form>
 
     <div id="result">
-        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl}/>
-        <BookList books = {books}/>
-        <ScrollButton links={navlinks} setSearchUrl={setSearchUrl}/>
+        {current_display}
     </div>
   </>
 

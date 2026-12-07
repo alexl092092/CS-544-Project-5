@@ -3497,30 +3497,149 @@ function BookList(props) {
                         children: book.result.title
                     }, void 0, false, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 43,
+                        lineNumber: 48,
                         columnNumber: 19
                     }, this),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
                         className: "details",
+                        onClick: ()=>{
+                            props.setSelectedBookUrl(book.links.self.href);
+                        },
                         children: "details..."
                     }, void 0, false, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 46,
+                        lineNumber: 51,
                         columnNumber: 19
                     }, this)
                 ]
             }, book.result.isbn, true, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 42,
+                lineNumber: 47,
                 columnNumber: 15
             }, this))
     }, void 0, false, {
         fileName: "src/components/app.tsx",
-        lineNumber: 40,
+        lineNumber: 45,
         columnNumber: 10
     }, this);
 }
 _c = BookList;
+function BookDetails(props) {
+    const book = props.selectedBook;
+    let authors = "";
+    for(let i = 0; i < book.authors.length; i++){
+        authors += book.authors[i];
+        if (i < book.authors.length - 1) authors += "; ";
+    }
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dl", {
+        className: "book-details",
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "ISBN"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 72,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                children: book.isbn
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 73,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "Title"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 75,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                children: book.title
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 76,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "Authors"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 78,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                children: authors
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 79,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "Number of Pages"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 81,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                children: book.pages
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 82,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "Publisher"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 84,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                children: book.publisher
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 85,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "Number of Copies"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 87,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                children: book.nCopies
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 88,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dt", {
+                children: "Borrowers"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 90,
+                columnNumber: 13
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("dd", {
+                id: "borrowers"
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 91,
+                columnNumber: 13
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "src/components/app.tsx",
+        lineNumber: 71,
+        columnNumber: 10
+    }, this);
+}
+_c1 = BookDetails;
 function ScrollButton(props) {
     const links = props.links;
     if (links === undefined) return undefined;
@@ -3534,7 +3653,7 @@ function ScrollButton(props) {
         children: "<<"
     }, void 0, false, {
         fileName: "src/components/app.tsx",
-        lineNumber: 62,
+        lineNumber: 105,
         columnNumber: 10
     }, this);
     if (links.next !== undefined) next = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -3545,7 +3664,7 @@ function ScrollButton(props) {
         children: ">>"
     }, void 0, false, {
         fileName: "src/components/app.tsx",
-        lineNumber: 67,
+        lineNumber: 110,
         columnNumber: 10
     }, this);
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -3556,11 +3675,11 @@ function ScrollButton(props) {
         ]
     }, void 0, true, {
         fileName: "src/components/app.tsx",
-        lineNumber: 72,
+        lineNumber: 115,
         columnNumber: 10
     }, this);
 }
-_c1 = ScrollButton;
+_c2 = ScrollButton;
 function App(props) {
     _s();
     const { wsUrl } = props;
@@ -3568,6 +3687,8 @@ function App(props) {
     //TODO
     const [searchUrl, setSearchUrl] = (0, _react.useState)("");
     const [books, setBooks] = (0, _react.useState)([]);
+    const [selectedBook, setSelectedBook] = (0, _react.useState)(undefined);
+    const [selectedBookUrl, setSelectedBookUrl] = (0, _react.useState)("");
     const [navlinks, setNavlinks] = (0, _react.useState)(undefined);
     (0, _react.useEffect)(()=>{
         if (searchUrl === "") return;
@@ -3582,19 +3703,67 @@ function App(props) {
     }, [
         searchUrl
     ]);
+    (0, _react.useEffect)(()=>{
+        if (selectedBookUrl === "") return;
+        (async ()=>{
+            const result = await ws.getBookByUrl(selectedBookUrl);
+            const unwrapped_result = unwrap(result);
+            if (unwrapped_result !== undefined) setSelectedBook(unwrapped_result.result);
+        })();
+    }, [
+        selectedBookUrl
+    ]);
     function blurHandler(event) {
         const built_url = (0, _utilsJs.makeQueryUrl)(wsUrl + "/api/books", {
             search: event.target.value
         });
+        setSelectedBook(undefined);
+        setSelectedBookUrl("");
         setSearchUrl(built_url.toString());
     }
+    let current_display = undefined;
+    if (selectedBook === undefined) current_display = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ScrollButton, {
+                links: navlinks,
+                setSearchUrl: setSearchUrl
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 173,
+                columnNumber: 25
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BookList, {
+                books: books,
+                setSelectedBookUrl: setSelectedBookUrl
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 174,
+                columnNumber: 25
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ScrollButton, {
+                links: navlinks,
+                setSearchUrl: setSearchUrl
+            }, void 0, false, {
+                fileName: "src/components/app.tsx",
+                lineNumber: 175,
+                columnNumber: 25
+            }, this)
+        ]
+    }, void 0, true);
+    else current_display = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BookDetails, {
+        selectedBook: selectedBook
+    }, void 0, false, {
+        fileName: "src/components/app.tsx",
+        lineNumber: 179,
+        columnNumber: 23
+    }, this);
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
                 id: "errors"
             }, void 0, false, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 109,
+                lineNumber: 183,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("form", {
@@ -3605,7 +3774,7 @@ function App(props) {
                         children: "Search"
                     }, void 0, false, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 112,
+                        lineNumber: 186,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
@@ -3615,12 +3784,12 @@ function App(props) {
                                 onBlur: blurHandler
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 114,
+                                lineNumber: 188,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("br", {}, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 117,
+                                lineNumber: 191,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
@@ -3628,62 +3797,39 @@ function App(props) {
                                 id: "search-error"
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
-                                lineNumber: 118,
+                                lineNumber: 192,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "src/components/app.tsx",
-                        lineNumber: 113,
+                        lineNumber: 187,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 111,
+                lineNumber: 185,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
                 id: "result",
-                children: [
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ScrollButton, {
-                        links: navlinks,
-                        setSearchUrl: setSearchUrl
-                    }, void 0, false, {
-                        fileName: "src/components/app.tsx",
-                        lineNumber: 123,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(BookList, {
-                        books: books
-                    }, void 0, false, {
-                        fileName: "src/components/app.tsx",
-                        lineNumber: 124,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(ScrollButton, {
-                        links: navlinks,
-                        setSearchUrl: setSearchUrl
-                    }, void 0, false, {
-                        fileName: "src/components/app.tsx",
-                        lineNumber: 125,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
+                children: current_display
+            }, void 0, false, {
                 fileName: "src/components/app.tsx",
-                lineNumber: 122,
+                lineNumber: 196,
                 columnNumber: 5
             }, this)
         ]
     }, void 0, true);
 }
-_s(App, "ithMKSsSxBmFaqlXd7t6fuyQKz4=");
-_c2 = App;
-var _c, _c1, _c2;
+_s(App, "WFg11ksWaCizT6dFl57RQxdDQFs=");
+_c3 = App;
+var _c, _c1, _c2, _c3;
 $RefreshReg$(_c, "BookList");
-$RefreshReg$(_c1, "ScrollButton");
-$RefreshReg$(_c2, "App");
+$RefreshReg$(_c1, "BookDetails");
+$RefreshReg$(_c2, "ScrollButton");
+$RefreshReg$(_c3, "App");
 
   $parcel$ReactRefreshHelpers$0132.postlude(module);
 } finally {
