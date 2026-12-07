@@ -209,7 +209,7 @@ export function App(props: AppProps) {
         />
         <br/>
         <span className="error" id="search-error">
-          {searchErrors.map(error => error.message).join("; ")}
+          {searchWidgetErrors.map(error => error.message).join("; ")}
         </span>
       </span>
     </form>

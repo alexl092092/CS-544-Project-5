@@ -107,14 +107,22 @@ export function App(props) {
     else {
         current_display = React.createElement(BookDetails, { selectedBook: selectedBook });
     }
+    const globalErrors = [];
+    const searchWidgetErrors = [];
+    for (const error of errors) {
+        if (error.options?.widget === "search")
+            searchWidgetErrors.push(error);
+        else
+            globalErrors.push(error);
+    }
     return React.createElement(React.Fragment, null,
-        React.createElement("ul", { id: "errors" }, errors.map((error, index) => (React.createElement("li", { key: index }, error.message)))),
+        React.createElement("ul", { id: "errors" }, globalErrors.map((error, index) => (React.createElement("li", { key: index }, error.message)))),
         React.createElement("form", { className: "grid-form" },
             React.createElement("label", { htmlFor: "search" }, "Search"),
             React.createElement("span", null,
                 React.createElement("input", { id: "search", onBlur: blurHandler }),
                 React.createElement("br", null),
-                React.createElement("span", { className: "error", id: "search-error" }))),
+                React.createElement("span", { className: "error", id: "search-error" }, searchWidgetErrors.map(error => error.message).join("; ")))),
         React.createElement("div", { id: "result" }, current_display));
 }
 //# sourceMappingURL=app.js.map

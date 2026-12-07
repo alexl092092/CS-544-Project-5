@@ -3814,7 +3814,7 @@ function App(props) {
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("span", {
                                 className: "error",
                                 id: "search-error",
-                                children: searchErrors.map((error)=>error.message).join("; ")
+                                children: searchWidgetErrors.map((error)=>error.message).join("; ")
                             }, void 0, false, {
                                 fileName: "src/components/app.tsx",
                                 lineNumber: 211,
